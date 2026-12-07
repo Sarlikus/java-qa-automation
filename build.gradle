@@ -1,0 +1,29 @@
+plugins {
+    id 'java' // Говорим Gradle: «Мы пишем на Java, подключи стандартные команды для компиляции и тестов»
+}
+
+group = 'ru.qa.automation'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral() // Указываем адрес «строительного гипермаркета» в интернете, откуда качать библиотеки
+}
+
+dependencies {
+    // Библиотека для написания UI-тестов
+    testImplementation 'com.codeborne:selenide:7.5.1'
+
+    // Фреймворк для запуска тестов (JUnit 5)
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.3'
+
+    // Движок JUnit для корректного запуска через Gradle
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+
+    // Логгер, чтобы Selenide не ругался красным текстом в консоли при запуске
+    testImplementation 'org.slf4j:slf4j-simple:2.0.16'
+}
+
+
+test {
+    useJUnitPlatform() // Указываем Gradle использовать современный движок JUnit 5 для запуска тестов
+}
